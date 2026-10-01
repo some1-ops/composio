@@ -92,7 +92,7 @@
     "name": "Google Drive",
     "logo": "https://logos.composio.dev/api/googledrive",
     "category": "file management & storage",
-    "toolCount": 104,
+    "toolCount": 105,
     "triggerCount": 7
   },
   {
@@ -764,7 +764,7 @@
     "name": "Google Super",
     "logo": "https://logos.composio.dev/api/googlesuper",
     "category": "file management & storage",
-    "toolCount": 495,
+    "toolCount": 496,
     "triggerCount": 48
   },
   {
@@ -4272,6 +4272,14 @@
     "triggerCount": 0
   },
   {
+    "slug": "crew_ai",
+    "name": "CrewAI",
+    "logo": "https://logos.composio.dev/api/crewai",
+    "category": "ai agents",
+    "toolCount": 8,
+    "triggerCount": 0
+  },
+  {
     "slug": "crisp",
     "name": "Crisp",
     "logo": "https://logos.composio.dev/api/crisp",
@@ -7117,6 +7125,14 @@
     "logo": "https://logos.composio.dev/api/jinko",
     "category": "scheduling & booking",
     "toolCount": 13,
+    "triggerCount": 0
+  },
+  {
+    "slug": "job_search",
+    "name": "Job Search (Rapid API)",
+    "logo": "https://logos.composio.dev/api/job-search",
+    "category": "human resources",
+    "toolCount": 94,
     "triggerCount": 0
   },
   {

@@ -10495,9 +10495,9 @@
     "composioManagedAuthSchemes": [
       "OAUTH2"
     ],
-    "toolCount": 104,
+    "toolCount": 105,
     "triggerCount": 7,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "GOOGLEDRIVE_ADD_FILE_SHARING_PREFERENCE",
@@ -10858,6 +10858,11 @@
         "slug": "GOOGLEDRIVE_LIST_FORM_RESPONSES",
         "name": "List Google Form Responses",
         "description": "Return one page of submissions for a Google Form."
+      },
+      {
+        "slug": "GOOGLEDRIVE_LIST_LABEL_DEFINITIONS",
+        "name": "List Label Definitions",
+        "description": "Lists available Google Drive labels, returning each label's ID and display name without requiring a file ID."
       },
       {
         "slug": "GOOGLEDRIVE_LIST_PERMISSIONS",
@@ -13591,7 +13596,7 @@
     ],
     "toolCount": 59,
     "triggerCount": 0,
-    "version": "20260924_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "SERPAPI_AMAZON_SEARCH",
@@ -13611,7 +13616,7 @@
       {
         "slug": "SERPAPI_BING_SEARCH",
         "name": "Bing Search",
-        "description": "Retrieve Bing Search Engine Results via SerpAPI (requires active SerpAPI connection; if unavailable, use COMPOSIO_SEARCH_WEB or COMPOSIO_SEARCH_NEWS). Consumes SerpAPI credits per call; throttle to ~1–2 calls/second and apply exponential backoff on HTTP 429. Supports query, location, language, and device parameters. Set `location`, `mkt`, or `cc` explicitly when local relevance matters — result ranking is highly sensitive to localization."
+        "description": "Retrieve Bing Search Engine Results via SerpAPI. Throttle to ~1–2 calls/second and apply exponential backoff on HTTP 429. Supports query, location, language, and device parameters. Set `location`, `mkt`, or `cc` explicitly when local relevance matters — result ranking is highly sensitive to localization."
       },
       {
         "slug": "SERPAPI_DUCK_DUCK_GO_LIGHT_SEARCH",
@@ -13626,12 +13631,12 @@
       {
         "slug": "SERPAPI_DUCK_DUCK_GO_SEARCH",
         "name": "DuckDuckGo search",
-        "description": "Performs a DuckDuckGo search via SerpApi to retrieve SERP data, including organic results, ads, and structured information. Requires a valid SerpApi connection configured in Composio. Results may be localized by region by default."
+        "description": "Performs a DuckDuckGo search via SerpApi to retrieve SERP data, including organic results, ads, and structured information. Results may be localized by region by default."
       },
       {
         "slug": "SERPAPI_EBAY_SEARCH",
         "name": "eBay Search",
-        "description": "Retrieve eBay Search Results via SerpApi (requires active SerpApi connected account). Supports parameters like nkw (query), location, etc. Returns product SERP data in JSON format. Listing prices and fees may be incomplete or inconsistent; verify total cost on the source page before comparing results."
+        "description": "Retrieve eBay Search Results via SerpApi. Supports parameters like nkw (query), location, etc. Returns product SERP data in JSON format. Listing prices and fees may be incomplete or inconsistent; verify total cost on the source page before comparing results."
       },
       {
         "slug": "SERPAPI_EVENT_SEARCH",
@@ -13641,7 +13646,7 @@
       {
         "slug": "SERPAPI_FINANCE_SEARCH",
         "name": "Search finance",
-        "description": "Retrieves structured financial information (e.g., company data, stock details, market trends, news) from Google Finance via SERP API based on a query. Requires active SerpApi credentials. Empty results for delisted, illiquid, or newly listed assets are valid 'no data' responses. High query volumes may trigger HTTP 429 rate limits; apply backoff on retries."
+        "description": "Retrieves structured financial information (e.g., company data, stock details, market trends, news) from Google Finance via SERP API based on a query. Empty results for delisted, illiquid, or newly listed assets are valid 'no data' responses. High query volumes may trigger HTTP 429 rate limits; apply backoff on retries."
       },
       {
         "slug": "SERPAPI_GET_ACCOUNT",
@@ -13731,7 +13736,7 @@
       {
         "slug": "SERPAPI_GOOGLE_LIGHT_SEARCH",
         "name": "Google Light Search",
-        "description": "Retrieve Google Light Search Results via SerpApi. Requires an active SerpApi connection. Supports q, location, gl, hl, and other SERP parameters. Returns lightweight JSON SERP data; results are in organic_results (handle missing/empty gracefully). Snippets are shallow — follow citation URLs with BROWSER_TOOL_FETCH_WEBPAGE for full content. Rate limit: HTTP 429 under heavy use; keep to ~1–2 requests/sec with exponential backoff on retry."
+        "description": "Retrieve Google Light Search Results via SerpApi. Supports q, location, gl, hl, and other SERP parameters. Returns lightweight JSON SERP data; results are in organic_results (handle missing/empty gracefully). Snippets are shallow — follow citation URLs with BROWSER_TOOL_FETCH_WEBPAGE for full content. Rate limit: HTTP 429 under heavy use; keep to ~1–2 requests/sec with exponential backoff on retry."
       },
       {
         "slug": "SERPAPI_GOOGLE_MAPS_POSTS",
@@ -13771,7 +13776,7 @@
       {
         "slug": "SERPAPI_IMAGE_SEARCH",
         "name": "Image search",
-        "description": "Searches Google Images via SERP API for a given query, returning structured image results. Requires a valid SerpAPI authenticated connection. The number of results can be controlled using the 'num' parameter (1-100). If not specified, it defaults to 20 results."
+        "description": "Searches Google Images via SERP API for a given query, returning structured image results. The number of results can be controlled using the 'num' parameter (1-100). If not specified, it defaults to 20 results."
       },
       {
         "slug": "SERPAPI_LIST_GOOGLE_MAPS_REVIEWS",
@@ -13786,7 +13791,7 @@
       {
         "slug": "SERPAPI_NEWS_SEARCH",
         "name": "Search for news articles",
-        "description": "Searches Google News (via SerpApi, `tbm=nws`) for articles matching a query; precise key-phrase queries yield best results. Auth is handled via SerpApi connection — do not pass api_key as a parameter. Results returned under `news_results` field (~10 items/page). Rate-limited: throttle to ~1 req/s; HTTP 429 on bursts — apply exponential backoff (1s, 2s, 4s). Covers news content only; pair with SERPAPI_SEARCH for broader web sources. Headlines/snippets only — use EXA_GET_CONTENTS_ACTION for full article text."
+        "description": "Searches Google News (via SerpApi, `tbm=nws`) for articles matching a query; precise key-phrase queries yield best results. Composio handles authentication; do not pass api_key as a parameter. Results returned under `news_results` field (~10 items/page). Rate-limited: throttle to ~1 req/s; HTTP 429 on bursts — apply exponential backoff (1s, 2s, 4s). Covers news content only; pair with SERPAPI_SEARCH for broader web sources. Headlines/snippets only — use EXA_GET_CONTENTS_ACTION for full article text."
       },
       {
         "slug": "SERPAPI_OPEN_TABLE_REVIEWS",
@@ -13811,7 +13816,7 @@
       {
         "slug": "SERPAPI_SEARCH",
         "name": "Serp API search",
-        "description": "Performs a real-time Google search via the SerpAPI connection (must be active; if unavailable, use COMPOSIO_SEARCH_WEB or other COMPOSIO_SEARCH_* tools). Returns ~10 organic results per page nested under results.organic_results — not a flat list; handle missing/empty arrays. Paginate via start offset or serpapi_pagination.next; max num=100; stop when domains plateau to avoid quota exhaustion. Rate-limited: throttle to 1–2 req/s; HTTP 429 on bursts — apply exponential backoff (1s, 2s, 4s). Derive result rank from array index (absolute rank = start + index; no explicit rank field). Lacks date-bound controls — embed recency terms in query or use SERPAPI_NEWS_SEARCH for time-sensitive queries. Results may include ads and sponsored content; prefer authoritative domains. Use vertical tools (SERPAPI_IMAGE_SEARCH, SERPAPI_NEWS_SEARCH, SERPAPI_YOU_TUBE_SEARCH, SERPAPI_GOOGLE_JOBS_SEARCH) for specialized query types."
+        "description": "Performs a real-time Google search via SerpAPI. Returns ~10 organic results per page nested under results.organic_results — not a flat list; handle missing/empty arrays. Paginate via start offset or serpapi_pagination.next; max num=100; stop when domains plateau to avoid quota exhaustion. Rate-limited: throttle to 1–2 req/s; HTTP 429 on bursts — apply exponential backoff (1s, 2s, 4s). Derive result rank from array index (absolute rank = start + index; no explicit rank field). Lacks date-bound controls — embed recency terms in query or use SERPAPI_NEWS_SEARCH for time-sensitive queries. Results may include ads and sponsored content; prefer authoritative domains. Use vertical tools (SERPAPI_IMAGE_SEARCH, SERPAPI_NEWS_SEARCH, SERPAPI_YOU_TUBE_SEARCH, SERPAPI_GOOGLE_JOBS_SEARCH) for specialized query types."
       },
       {
         "slug": "SERPAPI_SEARCH_APPLE_APP_STORE",
@@ -13846,7 +13851,7 @@
       {
         "slug": "SERPAPI_SHOPPING_SEARCH",
         "name": "Shopping search",
-        "description": "Searches Google Shopping via SerpAPI for a specific product, returning structured listings in results.shopping_results. Requires an active SerpAPI connection. Response fields such as rating, review_count, extracted_price, and extracted_old_price may be absent; null-check before ranking or computing discounts. Discount percentages in listings may reflect aggregate promotional claims, not per-item pricing."
+        "description": "Searches Google Shopping via SerpAPI for a specific product, returning structured listings in results.shopping_results. Response fields such as rating, review_count, extracted_price, and extracted_old_price may be absent; null-check before ranking or computing discounts. Discount percentages in listings may reflect aggregate promotional claims, not per-item pricing."
       },
       {
         "slug": "SERPAPI_TRENDS_SEARCH",
@@ -14895,7 +14900,7 @@
     ],
     "toolCount": 5,
     "triggerCount": 0,
-    "version": "20260923_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "TAVILY_CRAWL",
@@ -22451,7 +22456,7 @@
     ],
     "toolCount": 20,
     "triggerCount": 0,
-    "version": "20260923_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "EXA_ANSWER",
@@ -23978,7 +23983,7 @@
     ],
     "toolCount": 155,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "ELEVENLABS_ADD_A_PRONUNCIATION_DICTIONARY",
@@ -26664,7 +26669,7 @@
     ],
     "toolCount": 27,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "PEOPLEDATALABS_BULK_RETRIEVE_PERSONS",
@@ -36656,7 +36661,7 @@
     ],
     "toolCount": 67,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "APOLLO_ACTIVATE_SEQUENCE",
@@ -65307,9 +65312,9 @@
     "composioManagedAuthSchemes": [
       "OAUTH2"
     ],
-    "toolCount": 495,
+    "toolCount": 496,
     "triggerCount": 48,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "GOOGLESUPER_ACL_DELETE",
@@ -66897,6 +66902,11 @@
         "description": "Tool to list Key Events. Use when you need to retrieve all key event definitions for a given property. Key events are read-only via API; creation, updates, and deletion require the Google Analytics UI. An empty results list means no key events are configured, not a failure. Do not infer key-event status from report data (e.g., eventCount); use this tool to confirm."
       },
       {
+        "slug": "GOOGLESUPER_LIST_LABEL_DEFINITIONS",
+        "name": "List Label Definitions",
+        "description": "Lists available Google Drive labels, returning each label's ID and display name without requiring a file ID."
+      },
+      {
         "slug": "GOOGLESUPER_LIST_LABELS",
         "name": "List Gmail labels",
         "description": "Retrieves all system and user-created labels for a Gmail account in a single unpaginated response. Primary use: obtain internal label IDs (e.g., 'Label_123') required by other Gmail tools — display names cannot be used as label identifiers and cause silent failures or errors. System labels (INBOX, UNREAD, SPAM, TRASH, etc.) are case-sensitive and must be used exactly as returned; INBOX, SPAM, and TRASH are read-only and cannot be added/removed via label modification tools. The Gmail search 'label:' operator accepts display names, but label_ids parameters in tools like GMAIL_FETCH_EMAILS require internal IDs from this tool — mixing conventions yields zero results silently. Do not hardcode label IDs across sessions; refresh via this tool on conflict errors."
@@ -68171,7 +68181,7 @@
     ],
     "toolCount": 8,
     "triggerCount": 0,
-    "version": "20260924_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "YOUSEARCH_CREATE_FINANCE_RESEARCH",
@@ -150360,7 +150370,7 @@
     ],
     "toolCount": 12,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "CARSXE_CHECK_LIEN_AND_THEFT",
@@ -166958,7 +166968,7 @@
     ],
     "toolCount": 32,
     "triggerCount": 0,
-    "version": "20260924_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "COMPANYENRICH_AUTOCOMPLETE_COMPANIES",
@@ -168288,7 +168298,7 @@
     ],
     "toolCount": 25,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "CONTACTOUT_ADD_CAMPAIGN_RECIPIENTS",
@@ -169285,7 +169295,7 @@
     ],
     "toolCount": 11,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "CONTEXT_DEV_EXTRACT_STRUCTURED_WEB_DATA",
@@ -174011,6 +174021,112 @@
               }
             ],
             "optional": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "crew_ai",
+    "name": "CrewAI",
+    "logo": "https://logos.composio.dev/api/crewai",
+    "description": "Run deployed CrewAI automations and manage CrewAI AMP SaaS control-plane resources.",
+    "category": "ai agents",
+    "authSchemes": [
+      "API_KEY"
+    ],
+    "toolCount": 8,
+    "triggerCount": 0,
+    "version": "00000000_00",
+    "tools": [
+      {
+        "slug": "CREW_AI_GET_DEPLOYMENT_LOGS",
+        "name": "Get Deployment Logs",
+        "description": "Return deployment lifecycle logs for a CrewAI deployment UUID to diagnose build or runtime deployment failures."
+      },
+      {
+        "slug": "CREW_AI_GET_DEPLOYMENT_STATUS",
+        "name": "Get Deployment Status",
+        "description": "Return the current AMP deployment status for one crew UUID from the SaaS control plane."
+      },
+      {
+        "slug": "CREW_AI_GET_EXECUTION_STATUS",
+        "name": "Get Execution Status",
+        "description": "Return the current state, progress, result, or error for a deployed-crew execution started with a kickoff ID."
+      },
+      {
+        "slug": "CREW_AI_GET_REQUIRED_INPUTS",
+        "name": "Get Required Inputs",
+        "description": "Return the input names required by the connected deployed CrewAI automation before starting an execution."
+      },
+      {
+        "slug": "CREW_AI_LIST_CREW_DEPLOYMENTS",
+        "name": "List Crew Deployments",
+        "description": "List CrewAI crew deployments visible to the selected SaaS organization and return their identifiers for status, logs, or redeployment."
+      },
+      {
+        "slug": "CREW_AI_REDEPLOY_CREW",
+        "name": "Redeploy Crew",
+        "description": "Trigger a new deployment of an existing CrewAI automation by UUID; this irreversibly changes the live deployment and may replace its runtime URL or token."
+      },
+      {
+        "slug": "CREW_AI_RESUME_CREW_EXECUTION",
+        "name": "Resume Crew Execution",
+        "description": "Approve or retry a human-in-the-loop task and resume its paused CrewAI execution. Resuming may continue externally effectful work."
+      },
+      {
+        "slug": "CREW_AI_START_CREW_EXECUTION",
+        "name": "Start Crew Execution",
+        "description": "Start one execution of the connected deployed CrewAI automation and return its kickoff ID for status checks. The automation may perform irreversible external actions."
+      }
+    ],
+    "triggers": [],
+    "authConfigDetails": [
+      {
+        "mode": "API_KEY",
+        "name": "crewai_api_key",
+        "fields": {
+          "auth_config_creation": {
+            "required": [],
+            "optional": []
+          },
+          "connected_account_initiation": {
+            "required": [
+              {
+                "name": "generic_token",
+                "displayName": "Runtime Bearer Token",
+                "type": "string",
+                "description": "The organization-level Bearer Token shown with the deployed automation URL on the automation Status tab. Enter only the token, without the Bearer prefix; CrewAI actions add that prefix.",
+                "required": true,
+                "default": null
+              },
+              {
+                "name": "generic_secret",
+                "displayName": "Control Plane Authorization",
+                "type": "string",
+                "description": "Your bare CrewAI Personal Access Token from Settings > Account > Personal Access Token. Enter only the token, without the Bearer prefix; CrewAI actions add that prefix. This credential is used only with https://app.crewai.com.",
+                "required": true,
+                "default": null
+              },
+              {
+                "name": "generic_id",
+                "displayName": "Deployed Crew URL",
+                "type": "string",
+                "description": "The unique URL for your deployed CrewAI automation, shown on its Status tab, for example https://your-crew-name.crewai.com. Enter the origin without a trailing slash.",
+                "required": true,
+                "default": null
+              }
+            ],
+            "optional": [
+              {
+                "name": "generic_id_2",
+                "displayName": "Organization ID",
+                "type": "string",
+                "description": "Optional CrewAI organization UUID used as X-Crewai-Organization-Id for control-plane requests. Find available organization IDs through the CrewAI CLI account or organization selection flow. Leave blank to use the token default.",
+                "required": false,
+                "default": null
+              }
+            ]
           }
         }
       }
@@ -181915,7 +182031,7 @@
     ],
     "toolCount": 312,
     "triggerCount": 0,
-    "version": "20260924_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "DATAFORSEO_CREATE_APP_DATA_APPLE_APP_REVIEWS_TASK",
@@ -184569,7 +184685,7 @@
     ],
     "toolCount": 17,
     "triggerCount": 0,
-    "version": "20260924_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "DEEPGRAM_GET_MODEL",
@@ -242109,7 +242225,7 @@
     ],
     "toolCount": 2,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "JEV_EVALUATE_STATE",
@@ -242401,6 +242517,517 @@
                 "displayName": "API Key",
                 "type": "string",
                 "description": "Create a production API key in the Jinko dashboard at Developers > API Keys (https://dashboard.gojinko.com/developers/keys). Copy the full key when it is shown; it begins with jnk_ or jnk_t_, is environment-specific, and must be kept secret. Sandbox keys do not work with this production connector.",
+                "required": true,
+                "default": null
+              }
+            ],
+            "optional": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "job_search",
+    "name": "Job Search (Rapid API)",
+    "logo": "https://logos.composio.dev/api/job-search",
+    "description": "Search approved job-listing sources through fixed RapidAPI Runtime provider hosts. Availability depends on the connected RapidAPI application's subscriptions and plan entitlements.",
+    "category": "human resources",
+    "authSchemes": [
+      "API_KEY"
+    ],
+    "toolCount": 94,
+    "triggerCount": 0,
+    "version": "00000000_00",
+    "tools": [
+      {
+        "slug": "JOB_SEARCH_ACTIVE_JOBS_DB_COUNT_ACTIVE_ATS_JOBS",
+        "name": "Count Active ATS Jobs",
+        "description": "Count active ATS jobs matching company, role, location, date, salary, and enrichment filters without returning job records."
+      },
+      {
+        "slug": "JOB_SEARCH_ACTIVE_JOBS_DB_COUNT_ACTIVE_JOB_BOARD_JOBS",
+        "name": "Count Active Job Board Jobs",
+        "description": "Count active LinkedIn, Wellfound, and Y Combinator jobs matching company, role, location, date, salary, and enrichment filters."
+      },
+      {
+        "slug": "JOB_SEARCH_ACTIVE_JOBS_DB_LIST_ACTIVE_ATS_JOBS",
+        "name": "List Active ATS Jobs",
+        "description": "List active ATS jobs with company, role, location, date, salary, and enrichment filters plus offset or cursor pagination."
+      },
+      {
+        "slug": "JOB_SEARCH_ACTIVE_JOBS_DB_LIST_ACTIVE_JOB_BOARD_JOBS",
+        "name": "List Active Job Board Jobs",
+        "description": "List active LinkedIn, Wellfound, and Y Combinator jobs with company, role, location, date, salary, and enrichment filters plus pagination."
+      },
+      {
+        "slug": "JOB_SEARCH_DAILY_INTERNATIONAL_JOBS_COUNT",
+        "name": "Count Daily International Jobs",
+        "description": "Count international job postings matching documented date, company, role, salary, and geography filters."
+      },
+      {
+        "slug": "JOB_SEARCH_DAILY_INTERNATIONAL_JOBS_DISTINCT",
+        "name": "List Distinct International Job Values",
+        "description": "List distinct values and counts for a searchable international-job field."
+      },
+      {
+        "slug": "JOB_SEARCH_DAILY_INTERNATIONAL_JOBS_SEARCH",
+        "name": "Search Daily International Jobs",
+        "description": "Search international job postings with documented date, company, role, salary, geography, and pagination filters."
+      },
+      {
+        "slug": "JOB_SEARCH_DAILY_INTERNATIONAL_JOBS_STATISTICS",
+        "name": "Get International Job Statistics",
+        "description": "Get coverage and frequency statistics for a searchable international-job field."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_ESTIMATE_SALARY",
+        "name": "Estimate Glassdoor Salary",
+        "description": "Estimate Glassdoor salary for a title, location, and experience range."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_GET_COMPANY_OVERVIEW",
+        "name": "Get Glassdoor Company Overview",
+        "description": "Get an employer overview and ratings by Glassdoor company ID."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_GET_COMPANY_SALARY",
+        "name": "Get Glassdoor Company Salaries",
+        "description": "Get salary data for a job title at one Glassdoor company."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_LIST_COMPANY_INTERVIEWS",
+        "name": "List Glassdoor Company Interviews",
+        "description": "List interview experiences for a Glassdoor company by job function, job title, location type, offer outcome, sort order, regional domain, and page."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_LIST_COMPANY_JOBS",
+        "name": "List Glassdoor Company Jobs",
+        "description": "List jobs posted by a Glassdoor company with location and function filters."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_LIST_COMPANY_REVIEWS",
+        "name": "List Glassdoor Company Reviews",
+        "description": "List and filter employee reviews for a Glassdoor company."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_LIST_COMPANY_SALARIES",
+        "name": "List Glassdoor Company Salaries",
+        "description": "List paginated salary records for a Glassdoor company, optionally by title and location."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_COMPANIES_AUTO_COMPLETE",
+        "name": "Glassdoor Real-Time: Autocomplete Companies",
+        "description": "Returns company-name suggestions and identifiers for a partial name. Use the result to select a company before calling company-specific actions."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_COMPANIES_SEARCH",
+        "name": "Glassdoor Real-Time: Search Companies",
+        "description": "Returns paginated company matches for a name query. Use the returned company identifiers with company profile, review, interview, job, and benefit actions."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_CONVERSATIONS_SEARCH",
+        "name": "Glassdoor Real-Time: Search Conversations",
+        "description": "Returns paginated Glassdoor conversation matches for a text query, ordered by relevance or recency. Use a returned ID to fetch one conversation's details."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_COMPANY_BASE_INFO",
+        "name": "Glassdoor Real-Time: Get Company Base Info",
+        "description": "Returns core identity and profile information for a company ID. Use this for basic company data rather than the broader company overview actions."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_COMPANY_INTERVIEW_DETAILS",
+        "name": "Glassdoor Real-Time: Get Company Interview Details",
+        "description": "Returns one interview report identified by an interview ID. Use the company interviews action first when the interview ID is not known."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_COMPANY_JOB_DETAILS",
+        "name": "Glassdoor Real-Time: Get Company Job Details",
+        "description": "Returns the detailed company-job listing identified by a listing ID and the query string supplied by a company jobs result."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_COMPANY_OVERVIEW",
+        "name": "Glassdoor Real-Time: Get Company Overview",
+        "description": "Returns a company overview for a profile ID and company ID. Use this for a company summary; use the detailed overview action for the expanded profile."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_CONVERSATION_DETAILS",
+        "name": "Glassdoor Real-Time: Get Conversation Details",
+        "description": "Returns one Glassdoor conversation and its detailed content by conversation ID. Use conversation search first when the ID is not known."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_DETAILED_COMPANY_OVERVIEW",
+        "name": "Glassdoor Real-Time: Get Detailed Company Overview",
+        "description": "Returns the expanded company overview for a company ID. Use this when the standard overview or base information does not provide enough profile detail."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_JOB_DETAILS",
+        "name": "Glassdoor Real-Time: Get Job Details",
+        "description": "Returns the detailed job listing identified by a listing ID and the query string supplied by a general job-search result."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_SALARY_DETAILS",
+        "name": "Glassdoor Real-Time: Get Salary Details",
+        "description": "Returns the provider's salary-detail payload, distinct from a salary report selected by ID. The provider's public parameter schema is unavailable, so this action exposes no inputs."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_GET_SALARY_REPORT",
+        "name": "Glassdoor Real-Time: Get Salary Report",
+        "description": "Returns one salary report for a provider salary ID. Use salary search to find salary records before requesting an individual report."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_JOBS_AUTO_COMPLETE",
+        "name": "Glassdoor Real-Time: Autocomplete Jobs",
+        "description": "Returns job-title suggestions for a partial query. Use a suggestion to refine the query sent to job search."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_JOBS_SEARCH",
+        "name": "Glassdoor Real-Time: Search Jobs",
+        "description": "Searches job listings across companies and returns filtered, sortable, cursor-paginated results. Use company jobs instead to restrict results to one company."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_COMPANY_AWARDS",
+        "name": "Glassdoor Real-Time: List Company Awards",
+        "description": "Lists awards associated with a company. Use this for recognition and award history rather than general company profile data."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_COMPANY_BENEFITS",
+        "name": "Glassdoor Real-Time: List Company Benefits",
+        "description": "Returns a paginated list of employee-reported benefits for a company. Use this to inspect benefits rather than reviews or general profile data."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_COMPANY_INTERVIEWS",
+        "name": "Glassdoor Real-Time: List Company Interviews",
+        "description": "Returns a paginated list of interview reports for a company, with optional sorting. Use an interview ID from the result to fetch one detailed report."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_COMPANY_JOBS",
+        "name": "Glassdoor Real-Time: List Company Jobs",
+        "description": "Lists job openings for one company, with title, location, date, function, sort, and cursor filters. Use the general job search for cross-company results."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_COMPANY_LOCATIONS",
+        "name": "Glassdoor Real-Time: List Company Locations",
+        "description": "Lists locations associated with a company ID. Use this for a company's offices and operating locations, not to resolve a job-search location."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_COMPANY_PHOTOS",
+        "name": "Glassdoor Real-Time: List Company Photos",
+        "description": "Returns the provider's company photo collection. The provider's public parameter schema is unavailable, so this action exposes no inputs."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_COMPANY_REVIEWS",
+        "name": "Glassdoor Real-Time: List Company Reviews",
+        "description": "Returns a paginated list of employee reviews for a company, with optional sorting. Use this for workplace feedback rather than company profile data."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_LIST_SALARY_FILTERS",
+        "name": "Glassdoor Real-Time: List Salary Filters",
+        "description": "Returns the provider's available salary-search filter metadata. The provider's public parameter schema is unavailable, so this action exposes no inputs."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_RESOLVE_JOB_LOCATION",
+        "name": "Glassdoor Real-Time: Resolve Job Location",
+        "description": "Resolves a location name to Glassdoor job-location matches and identifiers. Use a returned identifier as the location filter in job search."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_RESOLVE_SALARY_LOCATION",
+        "name": "Glassdoor Real-Time: Resolve Salary Location",
+        "description": "Returns the provider's salary-location resolution payload for use with salary search. The provider's public parameter schema is unavailable, so this action exposes no inputs."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_SALARIES_AUTO_COMPLETE",
+        "name": "Glassdoor Real-Time: Autocomplete Salaries",
+        "description": "Returns salary-title suggestions for a partial query. Use a suggestion to refine the query sent to salary search."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_REALTIME_SALARIES_SEARCH",
+        "name": "Glassdoor Real-Time: Search Salaries",
+        "description": "Searches salary records by job title and returns paginated compensation results, with experience, function, location, and sort filters."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_SEARCH_COMPANIES",
+        "name": "Search Glassdoor Companies",
+        "description": "Search Glassdoor employers by name or company ID."
+      },
+      {
+        "slug": "JOB_SEARCH_GLASSDOOR_SEARCH_JOBS",
+        "name": "Search Glassdoor Jobs",
+        "description": "Search Glassdoor jobs by query, location and location type, easy-apply or remote status, posting age, minimum company rating, regional domain, and cursor."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_ENTRY_LEVEL_JOBS",
+        "name": "Google Jobs: List Entry-Level Jobs",
+        "description": "Lists entry-level and junior roles, graduate programs, trainee positions, and jobs that do not require prior experience. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_FOUR_DAY_WEEK_JOBS",
+        "name": "Google Jobs: List Four-Day Work Week Jobs",
+        "description": "Lists positions offering a four-day work week or compressed schedule. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_FREELANCE_JOBS",
+        "name": "Google Jobs: List Freelance Jobs",
+        "description": "Lists freelance, contractor, consulting, and other independent-work opportunities. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_HIGH_PAYING_JOBS",
+        "name": "Google Jobs: List High-Paying Jobs",
+        "description": "Lists high-compensation positions that the provider identifies as paying at least $100,000. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_INTERNSHIPS",
+        "name": "Google Jobs: List Internships",
+        "description": "Lists internships, co-op positions, trainee programs, apprenticeships, and student opportunities. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS",
+        "name": "Google Jobs: List Jobs",
+        "description": "Lists aggregated job postings from sources including LinkedIn, Indeed, Jooble, ZipRecruiter, and Glassdoor. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_BENEFITS",
+        "name": "Google Jobs: List Jobs by Benefits",
+        "description": "Lists positions through the provider's benefits-and-perks route, including roles advertising health insurance, retirement plans, or stock options. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_COMPANY",
+        "name": "Google Jobs: List Jobs by Company",
+        "description": "Lists jobs through the provider's company-focused route using its documented optional company filter. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_COMPANY_SIZE",
+        "name": "Google Jobs: List Jobs by Company Size",
+        "description": "Lists jobs through the provider's company-size route for startup through enterprise employers. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_DISTANCE",
+        "name": "Google Jobs: List Jobs by Distance",
+        "description": "Lists job postings through the provider's distance-focused route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_EXPERIENCE",
+        "name": "Google Jobs: List Jobs by Experience",
+        "description": "Lists jobs through the provider's experience-level route, covering career stages from entry level through executive roles. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_INDUSTRY",
+        "name": "Google Jobs: List Jobs by Industry",
+        "description": "Lists jobs through the provider's industry-specific route for sectors such as healthcare, finance, and technology. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_JOB_TYPE",
+        "name": "Google Jobs: List Jobs by Job Type",
+        "description": "Lists job postings through the provider's job-type route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_LANGUAGE",
+        "name": "Google Jobs: List Jobs by Language",
+        "description": "Lists job postings through the provider's language-focused route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_MINIMUM_SALARY",
+        "name": "Google Jobs: List Jobs by Minimum Salary",
+        "description": "Lists jobs through the provider's minimum-salary route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_SALARY",
+        "name": "Google Jobs: List Jobs by Salary",
+        "description": "Lists job postings through the provider's salary-focused route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_SITES",
+        "name": "Google Jobs: List Jobs by Sites",
+        "description": "Lists aggregated job postings through the provider's site-focused route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_BY_TECHNOLOGY_STACK",
+        "name": "Google Jobs: List Jobs by Technology Stack",
+        "description": "Lists jobs through the provider's technology-stack route for technologies and programming languages such as React, Python, or AWS. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_JOBS_WITH_RELOCATION",
+        "name": "Google Jobs: List Jobs with Relocation",
+        "description": "Lists positions offering relocation packages or assistance. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_RECENT_JOBS",
+        "name": "Google Jobs: List Recent Jobs",
+        "description": "Lists recent job postings aggregated from multiple sources through the provider's recent-jobs route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_REMOTE_JOBS",
+        "name": "Google Jobs: List Remote Jobs",
+        "description": "Lists remote and work-from-home job postings across industries and roles. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_STARTUP_JOBS",
+        "name": "Google Jobs: List Startup Jobs",
+        "description": "Lists opportunities at startups, early-stage companies, and venture-backed firms, including listings from startup-focused platforms. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_TRENDING_JOBS",
+        "name": "Google Jobs: List Trending Jobs",
+        "description": "Lists trending and highly viewed job openings from the past week. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_LIST_VISA_SPONSORSHIP_JOBS",
+        "name": "Google Jobs: List Visa Sponsorship Jobs",
+        "description": "Lists positions offering employer-sponsored work authorization such as H-1B sponsorship or work permits. The provider publishes this operation at its urgent route. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_GOOGLE_JOBS_SEARCH_BY_EXACT_JOB_TITLE",
+        "name": "Google Jobs: Search by Exact Job Title",
+        "description": "Searches through the provider's exact-job-title route using its documented optional title filter. The connected RapidAPI application must be subscribed to Google Jobs API."
+      },
+      {
+        "slug": "JOB_SEARCH_INDEED_JOBS_SEARCH_US",
+        "name": "Search Indeed US jobs",
+        "description": "Search the Indeed Jobs API US feed by keyword and city or state, with offset pagination."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_BING_GET_JOB",
+        "name": "Get Bing job",
+        "description": "Gets full details for a Bing job by its search-result ID."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_BING_SEARCH_JOBS",
+        "name": "Search Bing jobs",
+        "description": "Searches Bing job listings by keywords and location, with posting-age, employment-type, remote-only, and pagination filters."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_INDEED_GET_JOB",
+        "name": "Get Indeed job",
+        "description": "Gets full details for an Indeed job by its search-result ID."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_INDEED_SEARCH_JOBS",
+        "name": "Search Indeed jobs",
+        "description": "Searches Indeed job listings with documented country, distance, sorting, and pagination filters."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_LINKEDIN_GET_JOB",
+        "name": "Get LinkedIn job",
+        "description": "Gets full details for a LinkedIn job by its numeric search-result ID."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_LINKEDIN_LIST_ORGANIZATIONS",
+        "name": "Search LinkedIn organizations",
+        "description": "Finds LinkedIn organization IDs that can be passed to the LinkedIn jobs search action."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_LINKEDIN_SEARCH_JOBS",
+        "name": "Search LinkedIn jobs",
+        "description": "Searches LinkedIn job listings by keywords, organization, and location, with posting-age, employment-type, experience, workplace, and pagination filters."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_SALARY_GET_JOB_SALARIES",
+        "name": "Get job salary ranges",
+        "description": "Compares reported salary ranges for a job title in a selected country."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_SALARY_LIST_JOB_TITLES",
+        "name": "List salary job titles",
+        "description": "Finds canonical job-title matches for a query and country before a salary-range lookup."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_XING_GET_JOB",
+        "name": "Get Xing job",
+        "description": "Gets full details for a Xing job by its search-result ID."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_API_XING_SEARCH_JOBS",
+        "name": "Search Xing jobs",
+        "description": "Searches Xing job listings by keywords and location, with posting-age, employment-type, career-level, workplace, salary, and pagination filters."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_SEARCH_API_PING",
+        "name": "Ping Jobs Search API",
+        "description": "Diagnostic endpoint that confirms provider reachability only. It returns no jobs and should not be used for normal job searches."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_SEARCH_API_SEARCH_JOBS",
+        "name": "Search jobs",
+        "description": "Searches Indeed, LinkedIn, ZipRecruiter, Glassdoor, and Google by keywords, location, posting age, job type, and remote status; returns JSON results."
+      },
+      {
+        "slug": "JOB_SEARCH_JOBS_SEARCH_API_SEARCH_JOBS_EXCEL",
+        "name": "Search jobs for Excel",
+        "description": "Searches Indeed, LinkedIn, ZipRecruiter, Glassdoor, and Google and returns the matching jobs as a downloadable Excel workbook."
+      },
+      {
+        "slug": "JOB_SEARCH_JSEARCH_GET_COMPANY_JOB_SALARY",
+        "name": "Get JSearch Company Job Salary",
+        "description": "Get salary data for a job title at a specified company."
+      },
+      {
+        "slug": "JOB_SEARCH_JSEARCH_GET_ESTIMATED_SALARY",
+        "name": "Get JSearch Estimated Salary",
+        "description": "Get estimated salary for a title, location, and experience range."
+      },
+      {
+        "slug": "JOB_SEARCH_JSEARCH_GET_JOB_DETAILS",
+        "name": "Get JSearch Job Details",
+        "description": "Get full details for one JSearch job ID."
+      },
+      {
+        "slug": "JOB_SEARCH_JSEARCH_SEARCH_JOBS",
+        "name": "Search JSearch Jobs",
+        "description": "Search public job sites through JSearch by country, language, posting age, remote status, employment type, job requirements, radius, excluded publishers, projected fields, and cursor."
+      },
+      {
+        "slug": "JOB_SEARCH_LINKEDIN_SEARCH_COUNT_ACTIVE_JOBS",
+        "name": "Count Active LinkedIn Jobs",
+        "description": "Counts active LinkedIn jobs matching role, company, location, date, seniority, work arrangement, experience, salary, or visa-sponsorship filters."
+      },
+      {
+        "slug": "JOB_SEARCH_LINKEDIN_SEARCH_LIST_ACTIVE_JOBS",
+        "name": "List Active LinkedIn Jobs",
+        "description": "Searches active LinkedIn jobs by role, company, location, date, seniority, work arrangement, experience, salary availability, visa sponsorship, and other filters; supports pagination and optional descriptions."
+      },
+      {
+        "slug": "JOB_SEARCH_LINKEDIN_SEARCH_LIST_EXPIRED_JOB_IDS",
+        "name": "List Expired LinkedIn Job IDs",
+        "description": "Lists IDs for LinkedIn jobs that expired within the selected one-hour, one-day, one-month, or six-month window."
+      },
+      {
+        "slug": "JOB_SEARCH_REMOTE_JOBS_LIST_JOBS",
+        "name": "List remote jobs",
+        "description": "Searches remote jobs by title, country, and employment type, with cursor pagination and optional company details or total count."
+      },
+      {
+        "slug": "JOB_SEARCH_ZIPRECRUITER_GET_ESTIMATED_SALARY",
+        "name": "Get ZipRecruiter Estimated Salary",
+        "description": "Get ZipRecruiter's annual pay distribution for a title nationally or in one state or province."
+      },
+      {
+        "slug": "JOB_SEARCH_ZIPRECRUITER_GET_JOB_DETAILS",
+        "name": "Get ZipRecruiter Job Details",
+        "description": "Get full details for up to 20 ZipRecruiter job IDs; unresolved IDs are omitted."
+      },
+      {
+        "slug": "JOB_SEARCH_ZIPRECRUITER_SEARCH_JOBS",
+        "name": "Search ZipRecruiter Jobs",
+        "description": "Search United States or Canadian ZipRecruiter postings by location, posting age, employment type, experience, remote status, salary range, radius, ZipApply eligibility, company, and projected fields, with optional detail enrichment."
+      }
+    ],
+    "triggers": [],
+    "authConfigDetails": [
+      {
+        "mode": "API_KEY",
+        "name": "rapidapi_api_key",
+        "fields": {
+          "auth_config_creation": {
+            "required": [],
+            "optional": []
+          },
+          "connected_account_initiation": {
+            "required": [
+              {
+                "name": "generic_api_key",
+                "displayName": "RAPIDAPI_KEY",
+                "type": "string",
+                "description": "The application key from RapidAPI Console. It is sent only as X-RapidAPI-Key to the fixed provider host selected by each Job Search action.",
                 "required": true,
                 "default": null
               }
@@ -243316,7 +243943,7 @@
     ],
     "toolCount": 288,
     "triggerCount": 0,
-    "version": "00000000_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "JUST_ONE_API_1688_GET_ITEM_DETAIL",
@@ -265370,7 +265997,7 @@
     ],
     "toolCount": 105,
     "triggerCount": 0,
-    "version": "20260924_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "MISTRAL_AI_APPEND_TO_CONVERSATION",
@@ -280046,7 +280673,7 @@
     ],
     "toolCount": 14,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "OPENALEX_ADD_COLLECTION_ENTITIES",
@@ -296464,7 +297091,7 @@
     ],
     "toolCount": 11,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "PREDICT_LEADS_DISCOVER_COMPANIES",
@@ -341683,7 +342310,7 @@
     ],
     "toolCount": 508,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "TIK_HUB_BILIBILI_APP_FETCH_BANGUMI_TAB",
@@ -345320,7 +345947,7 @@
     ],
     "toolCount": 23,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "TINYFISH_CANCEL_PROFILE_SETUP_SESSION",
@@ -346550,7 +347177,7 @@
     ],
     "toolCount": 25,
     "triggerCount": 0,
-    "version": "20260925_00",
+    "version": "20260930_00",
     "tools": [
       {
         "slug": "TOMBA_ATTRIBUTES_LIST",
